@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRKV Mango Catalog 2025</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+    }
+
+    /* ── Page layout ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media print {
+      body { margin: 0; }
+      .page { margin: 0; width: 100%; page-break-after: always; }
+      .no-print { display: none !important; }
+    }
+
+    /* ── Print button ── */
+    .print-bar {
+      background: #1B4D2E;
+      color: white;
+      text-align: center;
+      padding: 0.8rem;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      align-items: center;
+    }
+    .print-bar button {
+      background: #F5B800;
+      color: #1a1a1a;
+      border: none;
+      padding: 0.45rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    /* ── Cover page ── */
+    .cover {
+      background: linear-gradient(160deg, #1B4D2E 0%, #0f2e1a 50%, #1a4a00 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      text-align: center;
+      min-height: 297mm;
+    }
+    .cover-logo {
+      width: 140px;
+      margin-bottom: 1.5rem;
+    }
+    .cover-badge {
+      background: rgba(245,184,0,0.2);
+      border: 1px solid rgba(245,184,0,0.5);
+      color: #F5B800;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.2rem;
+    }
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+      color: #FFE97A;
+    }
+    .cover h1 span { color: #fff; }
+    .cover-tagline {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.04em;
+    }
+    .cover-divider {
+      width: 60px;
+      height: 3px;
+      background: #F5B800;
+      margin: 0 auto 2.5rem;
+      border-radius: 2px;
+    }
+    .cover-pills {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .cover-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.9);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+    }
+    .cover-season {
+      margin-top: auto;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+    .mango-hero {
+      font-size: 6rem;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Products page ── */
+    .products-page {
+      padding: 3rem 2.5rem;
+      min-height: 297mm;
+    }
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #f0e8d0;
+    }
+    .page-header .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #E8A000;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .page-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #1B4D2E;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .product-card {
+      border: 1.5px solid #f0e8d0;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-card.featured {
+      border-color: #F5B800;
+      box-shadow: 0 4px 20px rgba(232,160,0,0.2);
+    }
+    .popular-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: linear-gradient(135deg, #E8A000, #F5B800);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .card-visual {
+      background: linear-gradient(135deg, #FFF9E0, #FFE97A);
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .card-visual .emoji { font-size: 3rem; line-height: 1; }
+    .mango-count {
+      display: block;
+      font-size: 0.68rem;
+      color: #7A5000;
+      font-weight: 600;
+      margin-top: 0.4rem;
+    }
+    .card-body { padding: 1rem; }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #1B4D2E;
+      margin-bottom: 0.2rem;
+    }
+    .card-subtitle {
+      font-size: 0.7rem;
+      color: #888;
+      margin-bottom: 0.7rem;
+    }
+    .card-features {
+      list-style: none;
+      margin-bottom: 0.8rem;
+    }
+    .card-features li {
+      font-size: 0.68rem;
+      color: #555;
+      padding: 0.15rem 0;
+      border-bottom: 1px dashed #f0e8d0;
+    }
+    .card-features li:last-child { border: none; }
+    .card-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      margin-top: 0.6rem;
+    }
+    .price-label { font-size: 0.62rem; color: #999; }
+    .price-value {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #1B4D2E;
+    }
+    .price-unit { font-size: 0.65rem; color: #aaa; }
+
+    /* ── Why section ── */
+    .why-section {
+      background: #f9f5eb;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .why-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #1B4D2E;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+    .why-item { text-align: center; }
+    .why-icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .why-title { font-size: 0.68rem; font-weight: 700; color: #1B4D2E; margin-bottom: 0.2rem; }
+    .why-desc { font-size: 0.62rem; color: #777; line-height: 1.5; }
+
+    /* ── Contact footer ── */
+    .contact-footer {
+      background: #1B4D2E;
+      color: white;
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .contact-footer .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #F5B800;
+      font-weight: 700;
+    }
+    .contact-footer .brand span { color: rgba(255,255,255,0.7); font-size: 0.7rem; display: block; font-family: 'Poppins', sans-serif; font-weight: 400; margin-top: 0.15rem; }
+    .contact-items { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .contact-item { font-size: 0.7rem; color: rgba(255,255,255,0.85); }
+    .contact-item strong { display: block; color: #F5B800; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .season-tag {
+      background: rgba(245,184,0,0.2);
+      border: 1px solid rgba(245,184,0,0.4);
+      color: #F5B800;
+      font-size: 0.68rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Print bar -->
+<div class="print-bar no-print">
+  <span>MRKV Mango Catalog 2025</span>
+  <button onclick="window.print()">Download / Print PDF</button>
+</div>
+
+<!-- ── PAGE 1: Cover ── -->
+<div class="page">
+  <div class="cover">
+    <img src="logo_nobg.png" alt="MRKV" class="cover-logo" />
+    <div class="cover-badge">Product Catalog · Season 2025</div>
+    <div class="mango-hero">🥭</div>
+    <h1>Ratnagiri<br/><span>Alphonso Mangoes</span></h1>
+    <p class="cover-tagline">Farm-Fresh · Hand-Picked · Naturally Ripened</p>
+    <div class="cover-divider"></div>
+    <div class="cover-pills">
+      <span class="cover-pill">100% Pure Hapoos</span>
+      <span class="cover-pill">No Carbide Ripening</span>
+      <span class="cover-pill">Direct from Farm</span>
+      <span class="cover-pill">Pan-India Delivery</span>
+    </div>
+    <p class="cover-season">M R K Ratnagiri Mango · Bengaluru, Karnataka · +91 98449 04577</p>
+  </div>
+</div>
+
+<!-- ── PAGE 2: Products ── -->
+<div class="page">
+  <div class="products-page">
+
+    <div class="page-header">
+      <p class="label">Fresh Picks · 2025</p>
+      <h2>Our Mango Boxes</h2>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Half Dozen -->
+      <div class="product-card">
+        <div class="card-visual">
+          <div class="emoji">🥭</div>
+          <span class="mango-count">6 Premium Alphonso Mangoes</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Half Dozen Box</h3>
+          <p class="card-subtitle">Perfect for gifting or personal indulgence</p>
+          <ul class="card-features">
+            <li>6 handpicked Ratnagiri Hapoos</li>
+            <li>Approx. 700g – 900g total</li>
+            <li>Naturally ripened, no carbide</li>
+            <li>Protective gift packaging</li>
+          </ul>
+          <div class="card-price">
+            <span class="price-label">Starting at</span>
+            <span class="price-value">₹600</span>
+            <span class="price-unit">/ box</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- One Dozen -->
+      <div class="product-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="card-visual">
+          <div class="emoji">🥭🥭</div>
+          <span class="mango-count">12 Premium Alphonso Mangoes</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">One Dozen Box</h3>
+          <p class="card-subtitle">Our bestseller — family favourite</p>
+          <ul class="card-features">
+            <li>12 handpicked Ratnagiri Hapoos</li>
+            <li>Approx. 1.4kg – 1.8kg total</li>
+            <li>Naturally ripened, no carbide</li>
+            <li>Premium wooden-style box</li>
+          </ul>
+          <div class="card-price">
+            <span class="price-label">Starting at</span>
+            <span class="price-value">₹1,200</span>
+            <span class="price-unit">/ box</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Dozen -->
+      <div class="product-card">
+        <div class="card-visual">
+          <div class="emoji">🥭🥭🥭</div>
+          <span class="mango-count">24 Premium Alphonso Mangoes</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Two Dozen Box</h3>
+          <p class="card-subtitle">For the whole family or corporate gifting</p>
+          <ul class="card-features">
+            <li>24 handpicked Ratnagiri Hapoos</li>
+            <li>Approx. 2.8kg – 3.6kg total</li>
+            <li>Naturally ripened, no carbide</li>
+            <li>Ideal for bulk & corporate orders</li>
+          </ul>
+          <div class="card-price">
+            <span class="price-label">Starting at</span>
+            <span class="price-value">₹2,400</span>
+            <span class="price-unit">/ box</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Why MRKV -->
+    <div class="why-section">
+      <h3>Why Choose MRKV?</h3>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">🌿</div>
+          <div class="why-title">100% Natural</div>
+          <div class="why-desc">No carbide, no chemicals. Naturally sun-ripened on the tree.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🚜</div>
+          <div class="why-title">Farm Direct</div>
+          <div class="why-desc">Sourced directly from Ratnagiri orchards, zero middlemen.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">📦</div>
+          <div class="why-title">Safe Packaging</div>
+          <div class="why-desc">Cushioned boxes ensure mangoes arrive bruise-free.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🚚</div>
+          <div class="why-title">Pan-India Delivery</div>
+          <div class="why-desc">Express shipping across India during the season.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact footer -->
+    <div class="contact-footer">
+      <div class="brand">
+        MRKV
+        <span>Ratnagiri Alphonso Mangoes</span>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <strong>Phone / WhatsApp</strong>
+          +91 98449 04577
+        </div>
+        <div class="contact-item">
+          <strong>Email</strong>
+          rahulvaishnav9999@gmail.com
+        </div>
+        <div class="contact-item">
+          <strong>Address</strong>
+          XH9J+95M, Ganigarpet, Bengaluru – 560002
+        </div>
+        <div class="contact-item">
+          <strong>Website</strong>
+          mrkv-website.vercel.app
+        </div>
+      </div>
+      <div class="season-tag">Season: Apr – Jun 2025</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
